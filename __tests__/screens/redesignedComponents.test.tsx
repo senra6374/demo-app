@@ -123,18 +123,18 @@ const processingReport: LabReport = {
 };
 
 describe('Redesigned UI & Domain Components', () => {
-  it('renders interactive OtpInput and updates digits', () => {
+  it('renders interactive OtpInput and updates digits', async () => {
     const onChangeText = jest.fn();
-    const { getByLabelText } = render(<OtpInput value="123" onChangeText={onChangeText} />);
+    const { getByLabelText } = await render(<OtpInput value="123" onChangeText={onChangeText} />);
 
     const input = getByLabelText('6-digit OTP input');
-    fireEvent.changeText(input, '123456');
+    await fireEvent.changeText(input, '123456');
     expect(onChangeText).toHaveBeenCalledWith('123456');
   });
 
-  it('renders SegmentedTabs and invokes onChange', () => {
+  it('renders SegmentedTabs and invokes onChange', async () => {
     const onChange = jest.fn();
-    const { getByText } = render(
+    const { getByText } = await render(
       <SegmentedTabs
         items={[
           { key: 'UPCOMING', label: 'Upcoming', count: 2 },
@@ -145,15 +145,15 @@ describe('Redesigned UI & Domain Components', () => {
       />
     );
 
-    fireEvent.press(getByText('Completed (1)'));
+    await fireEvent.press(getByText('Completed (1)'));
     expect(onChange).toHaveBeenCalledWith('COMPLETED');
   });
 
-  it('renders DateSelector and TimeSlotSelector grouped by period', () => {
+  it('renders DateSelector and TimeSlotSelector grouped by period', async () => {
     const onSelectDate = jest.fn();
     const onSelectSlot = jest.fn();
 
-    const { getByText } = render(
+    const { getByText } = await render(
       <SafeAreaProvider initialMetrics={smallAndroidMetrics}>
         <DateSelector
           options={[
@@ -199,21 +199,21 @@ describe('Redesigned UI & Domain Components', () => {
     expect(getByText('Evening')).toBeTruthy();
     expect(getByText('Unavailable')).toBeTruthy();
 
-    fireEvent.press(getByText('07:00 AM - 08:00 AM'));
+    await fireEvent.press(getByText('07:00 AM - 08:00 AM'));
     expect(onSelectSlot).toHaveBeenCalledWith('m1');
   });
 
-  it('renders BundleSavingsBanner in progress and unlocked states', () => {
-    const { getByText, rerender } = render(
+  it('renders BundleSavingsBanner in progress and unlocked states', async () => {
+    const { getByText, rerender } = await render(
       <BundleSavingsBanner itemCount={1} subtotal={450} discountAmount={0} />
     );
     expect(getByText('Save 10% on Multi-Test Bookings')).toBeTruthy();
 
-    rerender(<BundleSavingsBanner itemCount={3} subtotal={2200} discountAmount={220} />);
+    await rerender(<BundleSavingsBanner itemCount={3} subtotal={2200} discountAmount={220} />);
     expect(getByText('10% Bundle Savings Applied')).toBeTruthy();
   });
 
-  it('renders TestCard, AppointmentCard, ReportCard (Ready & Processing), NotificationItem, and ErrorState', () => {
+  it('renders TestCard, AppointmentCard, ReportCard (Ready & Processing), NotificationItem, and ErrorState', async () => {
     const notification: AppNotification = {
       id: 'n1',
       patientId: 'pat_01',
@@ -227,7 +227,7 @@ describe('Redesigned UI & Domain Components', () => {
 
     const onRetry = jest.fn();
     const onDownload = jest.fn();
-    const { getByText } = render(
+    const { getByText } = await render(
       <SafeAreaProvider initialMetrics={smallAndroidMetrics}>
         <TestCard
           test={sampleTest}
@@ -255,10 +255,10 @@ describe('Redesigned UI & Domain Components', () => {
     expect(getByText('Processing')).toBeTruthy();
     expect(getByText('Report Ready: CLB-2026-101')).toBeTruthy();
 
-    fireEvent.press(getByText('Download PDF'));
+    await fireEvent.press(getByText('Download PDF'));
     expect(onDownload).toHaveBeenCalled();
 
-    fireEvent.press(getByText('Try Again'));
+    await fireEvent.press(getByText('Try Again'));
     expect(onRetry).toHaveBeenCalled();
   });
 });

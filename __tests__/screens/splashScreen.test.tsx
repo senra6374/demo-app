@@ -12,7 +12,7 @@ describe('Clean Diagnostic Centre Splash Screen', () => {
   };
 
   it('renders brand emblem, wordmark, subtitle, tagline, and loading indicator', async () => {
-    const { getByText, getByLabelText } = render(
+    const { getByText, getByLabelText } = await render(
       <SafeAreaProvider initialMetrics={initialMetrics}>
         <SplashScreen />
       </SafeAreaProvider>
@@ -41,7 +41,7 @@ describe('Clean Diagnostic Centre Splash Screen', () => {
       fontScale: 1,
     });
 
-    const { getByText } = render(
+    const { getByText } = await render(
       <SafeAreaProvider
         initialMetrics={{
           frame: { x: 0, y: 0, width, height },
